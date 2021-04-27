@@ -1,0 +1,82 @@
+**Variables** and **constants** work just as they do in regular Lua; but unlike regular Lua, LuaScript variables are hard typed.
+
+So when you declare a variable in LuaScript you need to indicate the type. If you don't, the type of the variable will be set to the type of the value you first assign it.
+
+You can op-out of the type verification by declaring a variable with the type @any@.
+
+h3. Variable types
+
+Types are extracted via the @type@ function. 
+
+Lua has 6 types: **_string_**, **_number_**, **_boolean_**, **_table_**, **_function_** and **_userdata_**.
+LuaScript adds 5 more: **_enum_**, **_prototype_**, **_class_**, **_object_** and **_any_**.
+
+* @string@ are string values like @"this is a string"@, @'this is also a string'@ or @[[another string]]@
+* @number@ is for numeric values like @144@, @math.pi@ or @0xA9@
+* @boolean@ can either be @true@ or @false@
+* @table@ are regular Lua tables
+* @userdata@ are raw memory area used in Lua
+* @function@ are regular Lua functions
+
+For ease of use, LuaScript has implemented a rudimentary type casting system.
+* Placing a @$@ in front of a variable transforms it into a string @$variableName = tostring(variableName)@.
+* Placing a @#@ in front of a variable transforms it into a number @#someVariable = tonumber(someVariable)@, placing a @#@ in front of a variable pointing to a table instead calls the tables @__len@ metamethod.
+
+LuaScript also has a simple _null propagation_ method. 
+
+When calling a value inside a table if you place a question mark @?@ after the variable name you can catch possible errors for attempting to index nil values.
+
+bc.. local tableZ = {
+	variableA = {
+		variableB = 102
+	}
+}
+
+if (tableZ.variableY.variableB > 100) then ...		// the compiler should throw an error since you're trying to index a nil value
+if (tableZ.variableY?.variableB == 102) then ...	// there is no error here, it just returns false as nil is not equal to 102
+
+p. It also works with functions.
+
+bc.. local tableZ = {
+	functionB = function(self, v) print(v) end
+}
+
+tableZ.functionC("foo")				// again, the compiler should throw an error since you keep trying to index a nil value
+tableZ.functionA?("bar")			// but there is no error here, simply nothing happens
+
+h3. Variable declarations
+
+The @var@ keyword declares new variables and the @const@ keyword declares constants.
+
+bc.. ... {
+	const test1 = false			// constant
+	var test2: string = "hello world!"	// variable, string
+	var test3 = 144				// variable, number
+}
+
+p. You can declare the value of a variable or you can initiate it with a generic value placing a @?@ after the type. 
+Generic init values are @""@ for **strings**, @0@ for **numbers**, @false@ for **booleans**, @{}@ for **tables**, @function() end@ for **functions**, and an empty @enum@, @prototype@, @class@ or @object@.
+
+bc.. ... {
+	var test1: table = {1, 3, 14}		// declared with value
+	var test2: string?			// declared without value
+}
+
+p. Variable declarations of the same kind can be clustered together.
+
+bc.. ... {
+	var layer: any?, width: number?, height: number?, backColor: table?
+	const screenw = 320, screenh = 200
+}
+
+p. You can skip a variable type check including an exclamation mark @!@ at the end of the expression, or using the @rawvar@ function.
+
+bc.. ... {
+	var test1: string?, test2 = 144, test3: boolean?
+	
+	func testFunc() {
+		self.test1 = math.pi			// error: String expected, got number (var: test1)
+		self.test2 = rawvar("some string")	// test2 is now a string
+		self.test3 = {1, 3, 4}!                 // test3 is now a table
+	}
+}
