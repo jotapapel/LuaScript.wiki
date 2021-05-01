@@ -1,2 +1,3 @@
-|<img height="32" alt="logo" src="https://raw.githubusercontent.com/jotapapel/luascript/main/logo.svg"> **LuaScript** Docs|
-| "The language":http://google.cl |
+h3. <img height="32" alt="logo" src="https://raw.githubusercontent.com/jotapapel/luascript/main/logo.svg"> **LuaScript** Docs
+
+p. "The language":http://google.cl
