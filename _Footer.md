@@ -1,2 +1,0 @@
-<img height="16" alt="logo" src="https://raw.githubusercontent.com/jotapapel/luascript/main/logo.svg"> **LuaScript** Docs\
-[Repository](https://github.com/jotapapel/luascript) <big>**·**</big> [Documentation](https://github.com/jotapapel/luascript/wiki) <big>**·**</big> [Releases](https://github.com/jotapapel/luascript/releases)
