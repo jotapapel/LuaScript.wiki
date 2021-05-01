@@ -1,3 +1,9 @@
+_The following only applies to variables and constants declared inside prototypes and classes._
+
+
+***
+
+
 **Variables** and **constants** work just as they do in regular Lua; but unlike regular Lua, LuaScript variables are hard typed.
 
 So when you declare a variable in LuaScript you need to indicate the type. If you don't, the type of the variable will be set to the type of the value you first assign it.
