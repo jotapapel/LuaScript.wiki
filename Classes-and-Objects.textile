@@ -1,0 +1,11 @@
+p. Since tables in lua are already objects in many ways, LuaScript simply extends this functionality to try to resemble regular class traits in OOP languages.
+
+p. **Classes** are then object constructors, which cluster together a predefined set of properties and methods that they pass onto **objects** on their creation.
+
+h4. Class declaration
+
+p. To declare a new class you start by typing the keyword @class@ followed by the name of the new class.
+
+bc. class Animal {
+	...
+}
