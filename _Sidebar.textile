@@ -1,3 +1,6 @@
 h3. <img height="32" alt="logo" src="https://raw.githubusercontent.com/jotapapel/luascript/main/logo.svg"> **LuaScript** Docs
 
+p. Documentation module for the LuaScript language.
+
 p. "The language":http://google.cl
+"The library and the preprocessor":http://google.cl
